@@ -17,6 +17,25 @@ from geopy.geocoders import Nominatim
 # libraries used to parse the pdf files
 from resume_engine import ResumeParser
 from resume_engine import calculate_ats_score
+
+from ml_models.predict_domain import predict_domain
+
+from resume_engine.skills_extractor import extract_skills
+
+from resume_engine.skill_matcher import (
+    find_missing_skills,
+    calculate_skill_score
+)
+
+from resume_score import (
+    calculate_resume_score,
+    get_resume_level
+)
+
+from recommendation_engine import (
+    generate_recommendations
+)
+
 from pdfminer.high_level import extract_text
 from streamlit_tags import st_tags
 from PIL import Image
@@ -246,17 +265,52 @@ def run():
                 ## Get the whole resume data into resume_text
                 resume_text = pdf_reader(save_image_path)
 
+                domain, confidence = predict_domain(resume_text)
+
+                skills_found = extract_skills(
+                resume_text,
+                domain
+                )   
+
+                missing_skills = find_missing_skills(
+                    skills_found,
+                    domain
+                )
+
+                skill_score = calculate_skill_score(
+                    skills_found,
+                    domain
+                )
+
+                resume_score = calculate_resume_score(
+                    skill_score
+                )
+
+                resume_level = get_resume_level(
+                    resume_score
+                )
+
+                recommendations = generate_recommendations(
+                missing_skills
+                )
+
                 ## Showing Analyzed data from (resume_data)
                 st.header("**Resume Analysis 🤘**")
+
+                st.subheader("🎯 AI Domain Prediction")
+
+                st.write("Predicted Domain:", domain)
+
+                st.write("Confidence:", round(confidence, 2))
+
                 st.success("Hello "+ resume_data['name'])
                 
                 with st.expander("👤 Basic Information", expanded=True):
                     try:
-                        st.text('Name: '+resume_data['name'])
-                        st.text('Email: ' + resume_data['email'])
-                        st.text('Contact: ' + resume_data['mobile_number'])
-                        st.text('Degree: '+str(resume_data['degree']))                    
-                        st.text('Resume pages: '+str(resume_data['no_of_pages']))
+                        st.text('Name: ' + str(resume_data.get('name') or 'Not Found'))
+                        st.text('Email: ' + str(resume_data.get('email') or 'Not Found'))
+                        st.text('Contact: ' + str(resume_data.get('mobile_number') or 'Not Found'))
+                        st.text('Degree: ' + str(resume_data.get('degree') or 'Not Found'))
 
                     except Exception as e:
                         st.error(f"Error displaying resume information: {e}")
@@ -399,7 +453,36 @@ def run():
                         # course recommendation
                         rec_course = "Sorry! Not Available for this Field"
                         break
+                st.subheader("📊 Skill Match Analysis")
 
+                st.write("Skills Found:")
+                st.write(skills_found)
+
+                st.write("Missing Skills:")
+                st.write(missing_skills)
+
+                st.write(
+                    "Skill Match Score:",
+                    round(skill_score, 2),
+                    "%"
+                )
+
+                st.subheader("🏆 Resume Score")
+
+                st.write(
+                    "Resume Score:",
+                    round(resume_score, 2)
+                )
+
+                st.write(
+                    "Level:",
+                    resume_level
+                )
+
+                st.subheader("📚 Recommendations")
+
+                for rec in recommendations:
+                    st.write("•", rec)
 
                 ## Resume Scorer & Resume Writing Tips
                 st.subheader("**Resume Tips & Ideas 🥂**")
