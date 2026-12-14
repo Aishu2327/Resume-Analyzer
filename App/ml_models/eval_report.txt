@@ -1,0 +1,58 @@
+===== LogisticRegression (uncalibrated baseline) =====
+Accuracy: 70.82%
+Macro F1: 69.70%
+                       precision    recall  f1-score   support
+
+Business & Management       0.70      0.72      0.71       119
+  Creative Industries       0.71      0.67      0.69        43
+       Design & Media       0.74      0.64      0.68        61
+            Education       0.62      0.80      0.70        20
+   Engineering & Core       0.65      0.74      0.70        66
+              Finance       0.85      0.79      0.81        70
+           Healthcare       0.71      0.63      0.67        46
+                Legal       0.64      0.58      0.61        24
+        Software & IT       0.69      0.73      0.71        48
+
+             accuracy                           0.71       497
+            macro avg       0.70      0.70      0.70       497
+         weighted avg       0.71      0.71      0.71       497
+
+
+===== LinearSVC (uncalibrated baseline) =====
+Accuracy: 73.44%
+Macro F1: 72.52%
+                       precision    recall  f1-score   support
+
+Business & Management       0.73      0.74      0.74       119
+  Creative Industries       0.78      0.67      0.72        43
+       Design & Media       0.75      0.67      0.71        61
+            Education       0.67      0.90      0.77        20
+   Engineering & Core       0.69      0.77      0.73        66
+              Finance       0.88      0.81      0.84        70
+           Healthcare       0.71      0.65      0.68        46
+                Legal       0.62      0.62      0.62        24
+        Software & IT       0.68      0.75      0.71        48
+
+             accuracy                           0.73       497
+            macro avg       0.72      0.73      0.73       497
+         weighted avg       0.74      0.73      0.73       497
+
+
+===== LinearSVC (CALIBRATED — this is what's shipped) =====
+Accuracy: 72.23%
+Macro F1: 71.06%
+                       precision    recall  f1-score   support
+
+Business & Management       0.70      0.75      0.72       119
+  Creative Industries       0.77      0.70      0.73        43
+       Design & Media       0.73      0.70      0.72        61
+            Education       0.71      0.75      0.73        20
+   Engineering & Core       0.67      0.77      0.72        66
+              Finance       0.86      0.77      0.81        70
+           Healthcare       0.75      0.65      0.70        46
+                Legal       0.59      0.54      0.57        24
+        Software & IT       0.69      0.71      0.70        48
+
+             accuracy                           0.72       497
+            macro avg       0.72      0.71      0.71       497
+         weighted avg       0.73      0.72      0.72       497

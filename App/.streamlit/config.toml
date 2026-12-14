@@ -1,0 +1,16 @@
+# Forces the same light "paper and ink" look on every machine, even if the
+# operating system or browser is in dark mode. Streamlit reads this file from the
+# folder you run `streamlit run App.py` in, so run it from inside the App folder.
+
+[theme]
+base = "light"
+primaryColor = "#1C2541"
+backgroundColor = "#FAFAF7"
+secondaryBackgroundColor = "#F1EFE7"
+textColor = "#1C2541"
+font = "sans serif"
+
+[client]
+# Hides Deploy / menu items without hiding the header, which also holds the
+# button that re-opens the sidebar.
+toolbarMode = "minimal"

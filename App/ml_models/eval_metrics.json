@@ -1,0 +1,38 @@
+{
+  "chosen_model": "LinearSVC (C=1, calibrated for predict_proba)",
+  "class_distribution": {
+    "Business & Management": 594,
+    "Finance": 351,
+    "Engineering & Core": 328,
+    "Design & Media": 306,
+    "Software & IT": 238,
+    "Healthcare": 232,
+    "Creative Industries": 215,
+    "Legal": 118,
+    "Education": 102
+  },
+  "hyperparameter_tuning": {
+    "LogisticRegression": {
+      "best_C": 10,
+      "cv_macro_f1": 0.7124449804413194
+    },
+    "LinearSVC": {
+      "best_C": 1,
+      "cv_macro_f1": 0.7215224940168561
+    }
+  },
+  "models": {
+    "LogisticRegression": {
+      "accuracy": 0.7082494969818913,
+      "macro_f1": 0.6970406660085472
+    },
+    "LinearSVC": {
+      "accuracy": 0.7344064386317908,
+      "macro_f1": 0.7252178904595091
+    }
+  },
+  "calibrated_final_model": {
+    "accuracy": 0.7223340040241448,
+    "macro_f1": 0.7105546384643678
+  }
+}
