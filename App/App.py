@@ -1,5 +1,5 @@
 import streamlit as st
-
+#streamlit run App.py
 from ui.styles import inject_css
 from ui.components import eyebrow, card
 
